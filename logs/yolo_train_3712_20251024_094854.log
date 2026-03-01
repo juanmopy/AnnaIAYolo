@@ -1,0 +1,18 @@
+================================================================================
+[2025-10-24 09:50:44] [INFO] 🔬 SCRIPT DE DIAGNÓSTICO YOLOV8
+[2025-10-24 09:50:44] [INFO]    Parámetros hardcodeados para prueba rápida
+================================================================================
+[2025-10-24 09:50:44] [INFO] 📋 Verificando archivos...
+[2025-10-24 09:50:44] [INFO]    ✅ /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/dataset.yaml encontrado
+[2025-10-24 09:50:44] [WARN] ⚠️  yolov8n.pt no encontrado, se descargará automáticamente
+[2025-10-24 09:50:44] [INFO] 📖 Leyendo configuración del dataset...
+[2025-10-24 09:50:44] [INFO]    ✅ Configuración cargada
+[2025-10-24 09:50:44] [INFO]    📊 Dataset path: /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset
+[2025-10-24 09:50:44] [INFO]    📊 Train: images/train
+[2025-10-24 09:50:44] [INFO]    📊 Val: images/val
+[2025-10-24 09:50:44] [INFO]    📊 Classes: 2
+[2025-10-24 09:50:44] [INFO]    📊 Class names: ['BENIGN', 'MALIGNANT']
+================================================================================
+[2025-10-24 09:50:44] [INFO] 🤖 Cargando modelo YOLOv8...
+[2025-10-24 09:51:58] [ERROR] ❌ ERROR al cargar modelo: ❌  Download failure for https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt. Environment may be offline.
+srun: error: pyky-w001: task 0: Exited with exit code 1

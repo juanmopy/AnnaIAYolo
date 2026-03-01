@@ -1,0 +1,79 @@
+[2025-10-24 08:37:43] INFO: ================================================================================
+[2025-10-24 08:37:43] INFO: YOLOv8 Training Script - Standalone (No Config File)
+[2025-10-24 08:37:43] INFO: ================================================================================
+[2025-10-24 08:37:43] INFO: Verifying dataset: /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/dataset.yaml
+[2025-10-24 08:37:43] INFO: Dataset verified:
+[2025-10-24 08:37:43] INFO:   - Classes: 2
+[2025-10-24 08:37:43] INFO:   - Names: ['BENIGN', 'MALIGNANT']
+[2025-10-24 08:37:43] INFO:   - Train: images/train
+[2025-10-24 08:37:43] INFO:   - Val: images/val
+[2025-10-24 08:37:43] INFO: Output directory: /data_HPC02/anna_ia/yolo_output/20251024_083554/training
+[2025-10-24 08:37:43] INFO: Model: yolov8n.pt
+[2025-10-24 08:37:43] INFO: Loading pre-trained model: yolov8n.pt
+Traceback (most recent call last):
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/urllib/request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/http/client.py", line 1283, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/http/client.py", line 1329, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/http/client.py", line 1278, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/http/client.py", line 1038, in _send_output
+    self.send(msg)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/http/client.py", line 976, in send
+    self.connect()
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/http/client.py", line 1448, in connect
+    super().connect()
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/http/client.py", line 942, in connect
+    self.sock = self._create_connection(
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/socket.py", line 836, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/socket.py", line 967, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/utils/downloads.py", line 339, in safe_download
+    with request.urlopen(url) as response:
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/urllib/request.py", line 519, in open
+    response = self._open(req, data)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/urllib/request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/urllib/request.py", line 1391, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/urllib/request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -2] Name or service not known>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data_HPC02/anna_ia/Codigo/scripts/train_yolo.py", line 342, in <module>
+    main()
+  File "/data_HPC02/anna_ia/Codigo/scripts/train_yolo.py", line 334, in main
+    results = train_model(args, data_config)
+  File "/data_HPC02/anna_ia/Codigo/scripts/train_yolo.py", line 187, in train_model
+    model = YOLO(model_path)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/models/yolo/model.py", line 83, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/engine/model.py", line 153, in __init__
+    self._load(model, task=task)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/engine/model.py", line 297, in _load
+    self.model, self.ckpt = load_checkpoint(weights)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/nn/tasks.py", line 1517, in load_checkpoint
+    ckpt, weight = torch_safe_load(weight)  # load ckpt
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/nn/tasks.py", line 1442, in torch_safe_load
+    file = attempt_download_asset(weight)  # search online if missing locally
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/utils/downloads.py", line 476, in attempt_download_asset
+    safe_download(url=f"{download_url}/{release}/{name}", file=file, min_bytes=1e5, **kwargs)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/utils/downloads.py", line 375, in safe_download
+    raise ConnectionError(emojis(f"❌  Download failure for {uri}. Environment may be offline.")) from e
+ConnectionError: ❌  Download failure for https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt. Environment may be offline.
+srun: error: pyky-w001: task 0: Exited with exit code 1

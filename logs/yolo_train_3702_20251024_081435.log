@@ -1,0 +1,31 @@
+[2025-10-24 08:16:23] INFO: ================================================================================
+[2025-10-24 08:16:23] INFO: YOLOv8 Training Script
+[2025-10-24 08:16:23] INFO: ================================================================================
+[2025-10-24 08:16:23] INFO: Loading config from: /data_HPC02/anna_ia/Codigo/configs/yolo_config.yaml
+[2025-10-24 08:16:23] INFO: Config loaded successfully
+[2025-10-24 08:16:23] INFO: Verifying dataset: /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/dataset.yaml
+[2025-10-24 08:16:23] INFO: Dataset verified:
+[2025-10-24 08:16:23] INFO:   - Classes: 2
+[2025-10-24 08:16:23] INFO:   - Names: ['BENIGN', 'MALIGNANT']
+[2025-10-24 08:16:23] INFO:   - Train: images/train
+[2025-10-24 08:16:23] INFO:   - Val: images/val
+[2025-10-24 08:16:23] INFO: Output directory: /data_HPC02/anna_ia/yolo_output/20251024_081435/training
+[2025-10-24 08:16:23] INFO: Model: {'architecture': 'yolov8x', 'pretrained': True, 'weights': '/data_HPC02/anna_ia/Codigo/models/yolo/yolov8x.pt', 'offline': True, 'nc': 2, 'imgsz': 1280}
+[2025-10-24 08:16:23] INFO: Loading pre-trained model: {'architecture': 'yolov8x', 'pretrained': True, 'weights': '/data_HPC02/anna_ia/Codigo/models/yolo/yolov8x.pt', 'offline': True, 'nc': 2, 'imgsz': 1280}
+Traceback (most recent call last):
+  File "/data_HPC02/anna_ia/Codigo/scripts/train_yolo.py", line 261, in <module>
+    main()
+  File "/data_HPC02/anna_ia/Codigo/scripts/train_yolo.py", line 253, in main
+    results = train_model(args, config, data_config)
+  File "/data_HPC02/anna_ia/Codigo/scripts/train_yolo.py", line 130, in train_model
+    model = YOLO(model_name)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/models/yolo/model.py", line 83, in __init__
+    super().__init__(model=model, task=task, verbose=verbose)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/engine/model.py", line 153, in __init__
+    self._load(model, task=task)
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/engine/model.py", line 302, in _load
+    weights = checks.check_file(weights)  # runs in all cases, not redundant with above call
+  File "/data_HPC02/miniconda3/envs/annaia_cpu/lib/python3.10/site-packages/ultralytics/utils/checks.py", line 592, in check_file
+    raise FileNotFoundError(f"'{file}' does not exist")
+FileNotFoundError: '{'architecture': 'yolov8x', 'pretrained': True, 'weights': '/data_HPC02/anna_ia/Codigo/models/yolo/yolov8x.pt', 'offline': True, 'nc': 2, 'imgsz': 1280}' does not exist
+srun: error: pyky-w001: task 0: Exited with exit code 1

@@ -1,0 +1,7 @@
+================================================================================
+[2025-10-24 09:37:53] [INFO] 🔬 SCRIPT DE DIAGNÓSTICO YOLOV8
+================================================================================
+[2025-10-24 09:37:53] [INFO] 📋 Verificando archivos...
+[2025-10-24 09:37:53] [ERROR] ❌ ERROR: No se encuentra --data_yaml
+[2025-10-24 09:37:53] [ERROR]    Ruta absoluta buscada: /data_HPC02/anna_ia/Codigo/--data_yaml
+srun: error: pyky-w001: task 0: Exited with exit code 1

@@ -1,0 +1,192 @@
+# YOLOv9 Configuration for CBIS-DDSM Mammography Lesion Detection
+# Optimized for CPU-only training on HPC cluster
+
+# =============================================================================
+# MODEL CONFIGURATION
+# =============================================================================
+model:
+  # YOLOv8 variant: yolov8n (nano), yolov8s (small), yolov8m (medium), yolov8l (large), yolov8x (extra-large)
+  # Use yolov8x for better accuracy on medical images (similar to yolov9-e)
+  architecture: 'yolov8x'  # yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  
+  # Pre-trained weights (transfer learning from COCO)
+  pretrained: true
+  weights: '/data_HPC02/anna_ia/Codigo/models/yolo/yolov8x.pt'  # Local path
+  #weights: 'yolov8x.pt'  # Will be downloaded automatically by ultralytics
+  
+  # Offline mode (disable automatic downloads)
+  offline: true  # Set to true when no internet access available
+  
+  # Number of classes (BENIGN, MALIGNANT)
+  nc: 2
+  
+  # Image size for training (reduce from 5000x3000 for memory)
+  imgsz: 1280  # Will be resized maintaining aspect ratio
+
+# =============================================================================
+# TRAINING CONFIGURATION
+# =============================================================================
+training:
+  # Basic parameters
+  epochs: 1
+  batch_size: 4  # Increased batch size for better performance
+  
+  # CPU optimization
+  device: 'cpu'
+  workers: 32  # Increased data loading workers (32 CPUs)
+  persistent_workers: true  # Keep data loading workers alive
+
+  # Optimizer
+  optimizer: 'AdamW'  # AdamW, Adam, SGD
+  lr0: 0.002  # Initial learning rate
+  lrf: 0.01   # Final learning rate (lr0 * lrf)
+  momentum: 0.937  # SGD momentum/Adam beta1
+  weight_decay: 0.0005  # Optimizer weight decay
+  
+  # Learning rate scheduler
+  warmup_epochs: 5  # Warmup epochs
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  
+  # Loss weights
+  box_loss_gain: 7.5  # Box loss gain
+  cls_loss_gain: 0.5  # Classification loss gain
+  dfl_loss_gain: 1.5  # Distribution focal loss gain
+  
+  # Early stopping
+  patience: 20  # Epochs to wait for improvement
+  
+  # Mixed precision (disabled for CPU)
+  amp: false
+
+# =============================================================================
+# DATA AUGMENTATION
+# =============================================================================
+augmentation:
+  # HSV color space augmentation
+  hsv_h: 0.015  # Hue (fraction of 360)
+  hsv_s: 0.7    # Saturation (gain)
+  hsv_v: 0.4    # Value (gain)
+  
+  # Spatial augmentations
+  degrees: 10.0       # Rotation (+/- degrees)
+  translate: 0.1      # Translation (+/- fraction)
+  scale: 0.5          # Scale (+/- gain)
+  shear: 0.0          # Shear (+/- degrees, disabled for medical)
+  perspective: 0.0    # Perspective (disabled for medical)
+  
+  # Flip augmentations
+  flipud: 0.5         # Vertical flip probability
+  fliplr: 0.5         # Horizontal flip probability
+  
+  # Mosaic and mixup (advanced augmentations)
+  mosaic: 0.0         # Disabled for medical images (preserve context)
+  mixup: 0.0          # Disabled for medical images
+  
+  # Copy-paste augmentation
+  copy_paste: 0.0     # Disabled for medical
+
+# =============================================================================
+# VALIDATION AND TESTING
+# =============================================================================
+validation:
+  # Validation frequency
+  val_freq: 1  # Validate every N epochs
+  
+  # Confidence and NMS thresholds
+  conf_thres: 0.001   # Object confidence threshold
+  iou_thres: 0.7      # IoU threshold for NMS
+  
+  # Maximum detections
+  max_det: 10  # Maximum detections per image
+  
+  # Evaluation metrics
+  compute_map: true   # Compute mAP metrics
+  map_iou_thresholds: [0.5, 0.75]  # IoU thresholds for mAP
+
+# =============================================================================
+# CHECKPOINTING AND LOGGING
+# =============================================================================
+checkpointing:
+  # Save frequency
+  save_period: 10  # Save checkpoint every N epochs
+  
+  # Best model selection
+  save_best: true
+  metric: 'mAP50'  # Metric for best model (mAP50, mAP50-95, precision, recall)
+  
+  # Keep N best checkpoints
+  keep_checkpoints: 3
+
+logging:
+  # Logging frequency
+  log_freq: 10  # Log every N iterations
+  
+  # TensorBoard logging
+  use_tensorboard: true
+  
+  # Save visualizations
+  save_images: true
+  save_period: 10  # Save visualizations every N epochs
+
+# =============================================================================
+# INFERENCE CONFIGURATION
+# =============================================================================
+inference:
+  # Confidence threshold
+  conf_thres: 0.5
+  
+  # NMS threshold
+  iou_thres: 0.45
+  
+  # Maximum detections
+  max_det: 10
+  
+  # Image size
+  imgsz: 1280
+  
+  # Augmented inference (TTA)
+  augment: false  # Disable for faster inference on CPU
+
+# =============================================================================
+# HARDWARE AND PERFORMANCE
+# =============================================================================
+performance:
+  # CPU threads
+  torch_threads: 4  # PyTorch threads
+  
+  # Memory management
+  cache_images: true  # Cache images in RAM (for faster training)
+  
+  # Data loader
+  pin_memory: false  # Disable for CPU
+  prefetch_factor: 2  # Prefetch batches per worker
+  
+  # Profiling
+  profile: false  # Enable profiling (development only)
+
+# =============================================================================
+# MEDICAL IMAGING SPECIFIC
+# =============================================================================
+medical:
+  # Preserve aspect ratio (important for medical images)
+  rect: false  # Rectangular training (preserve aspect ratio)
+  
+  # Single class NMS (when detecting same class multiple times)
+  single_cls: false  # We have 2 classes (BENIGN, MALIGNANT)
+  
+  # Class weights (for imbalanced datasets)
+  # Will be computed automatically from dataset if not provided
+  class_weights: null
+
+# =============================================================================
+# NOTES
+# =============================================================================
+# - YOLOv8x chosen for better accuracy on medical dataset (68M params)
+# - Image size: 1280 (resized from ~5000x3000 original DICOM)
+# - Batch size: 16 (optimized for CPU with 256GB RAM)
+# - Workers: 0 (forced by rect=True to preserve aspect ratio)
+# - Mosaic/mixup: Disabled to preserve medical image context
+# - Early stopping patience: 20 epochs
+# - Training expected time: 4-6 days on 64 CPUs (with early stopping)
+# - rect=True preserves aspect ratio (critical for mammography analysis)

@@ -1,0 +1,8 @@
+[2025-10-24 08:34:11] INFO: ================================================================================
+[2025-10-24 08:34:11] INFO: YOLOv8 Training Script - Standalone (No Config File)
+[2025-10-24 08:34:11] INFO: ================================================================================
+usage: train_yolo.py [-h] --data_yaml DATA_YAML --output_dir OUTPUT_DIR
+                     [--device {cpu,cuda,0,1,2,3}] [--resume RESUME]
+                     [--epochs EPOCHS] [--batch BATCH] [--imgsz IMGSZ]
+train_yolo.py: error: unrecognized arguments: --config /data_HPC02/anna_ia/Codigo/configs/yolo_config.yaml
+srun: error: pyky-w001: task 0: Exited with exit code 2

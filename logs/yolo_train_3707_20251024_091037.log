@@ -1,0 +1,81 @@
+[2025-10-24 09:12:25] INFO: ================================================================================
+[2025-10-24 09:12:25] INFO: YOLOv8 Training Script - Standalone (No Config File)
+[2025-10-24 09:12:25] INFO: ================================================================================
+[2025-10-24 09:12:25] INFO: Verifying dataset: /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/dataset.yaml
+[2025-10-24 09:12:25] INFO: Dataset verified:
+[2025-10-24 09:12:25] INFO:   - Classes: 2
+[2025-10-24 09:12:25] INFO:   - Names: ['BENIGN', 'MALIGNANT']
+[2025-10-24 09:12:25] INFO:   - Train: images/train
+[2025-10-24 09:12:25] INFO:   - Val: images/val
+[2025-10-24 09:12:25] INFO: Output directory: /data_HPC02/anna_ia/yolo_output/20251024_091037/training
+[2025-10-24 09:12:25] INFO: Model: /data_HPC02/anna_ia/Codigo/models/yolo/yolov8n.pt
+[2025-10-24 09:12:25] INFO: Loading pre-trained model: /data_HPC02/anna_ia/Codigo/models/yolo/yolov8n.pt
+[2025-10-24 09:12:25] INFO: Device: cpu
+[2025-10-24 09:12:25] INFO: Training on CPU
+[2025-10-24 09:12:25] INFO: PyTorch threads: 8
+[2025-10-24 09:12:25] INFO: ================================================================================
+[2025-10-24 09:12:25] INFO: HARDCODED TRAINING CONFIGURATION (Ultra-Fast Testing)
+[2025-10-24 09:12:25] INFO: ================================================================================
+[2025-10-24 09:12:25] INFO:   Model: /data_HPC02/anna_ia/Codigo/models/yolo/yolov8n.pt
+[2025-10-24 09:12:25] INFO:   Image Size: 256
+[2025-10-24 09:12:25] INFO:   Batch Size: 1
+[2025-10-24 09:12:25] INFO:   Workers: 0
+[2025-10-24 09:12:25] INFO:   Epochs: 1
+[2025-10-24 09:12:25] INFO:   Optimizer: SGD
+[2025-10-24 09:12:25] INFO:   Learning Rate: 0.01
+[2025-10-24 09:12:25] INFO:   Warmup Epochs: 0.0
+[2025-10-24 09:12:25] INFO:   Augmentations: DISABLED (all set to 0.0)
+[2025-10-24 09:12:25] INFO:   Plots: False
+[2025-10-24 09:12:25] INFO:   Cache: False
+[2025-10-24 09:12:25] INFO: ================================================================================
+[2025-10-24 09:12:25] INFO: Starting training...
+[2025-10-24 09:12:25] INFO: ⚠️  TRAINING WITH 1 EPOCH ONLY (for testing)
+[2025-10-24 09:12:25] INFO: ⚡ Expected time: 10-20 minutes
+WARNING ⚠️ 'label_smoothing' is deprecated and will be removed in the future.
+Ultralytics 8.3.221 🚀 Python-3.10.19 torch-2.2.1 CPU (Intel Xeon Platinum 8160 CPU @ 2.10GHz)
+[34m[1mengine/trainer: [0magnostic_nms=False, amp=False, augment=False, auto_augment=randaugment, batch=1, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=0, cls=0.5, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=/data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/dataset.yaml, degrees=0.0, deterministic=False, device=cpu, dfl=1.5, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=1, erasing=0.4, exist_ok=True, fliplr=0.0, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, half=False, hsv_h=0.0, hsv_s=0.0, hsv_v=0.0, imgsz=256, int8=False, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.01, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=/data_HPC02/anna_ia/Codigo/models/yolo/yolov8n.pt, momentum=0.937, mosaic=0.0, multi_scale=False, name=train, nbs=64, nms=False, opset=None, optimize=False, optimizer=SGD, overlap_mask=True, patience=100, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=/data_HPC02/anna_ia/yolo_output/20251024_091037/training, rect=False, resume=False, retina_masks=False, save=True, save_conf=False, save_crop=False, save_dir=/data_HPC02/anna_ia/yolo_output/20251024_091037/training/train, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.0, seed=42, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=botsort.yaml, translate=0.0, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=0.0, warmup_momentum=0.8, weight_decay=0.0005, workers=0, workspace=None
+[2025-10-24 09:12:26] INFO: generated new fontManager
+Overriding model.yaml nc=80 with nc=2
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]             
+  3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]                
+  4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]             
+  5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]               
+  6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]           
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
+ 10                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 11             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 12                  -1  1    148224  ultralytics.nn.modules.block.C2f             [384, 128, 1]                 
+ 13                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 14             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 15                  -1  1     37248  ultralytics.nn.modules.block.C2f             [192, 64, 1]                  
+ 16                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+ 17            [-1, 12]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 18                  -1  1    123648  ultralytics.nn.modules.block.C2f             [192, 128, 1]                 
+ 19                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+ 20             [-1, 9]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 21                  -1  1    493056  ultralytics.nn.modules.block.C2f             [384, 256, 1]                 
+ 22        [15, 18, 21]  1    751702  ultralytics.nn.modules.head.Detect           [2, [64, 128, 256]]           
+Model summary: 129 layers, 3,011,238 parameters, 3,011,222 gradients, 8.2 GFLOPs
+
+Transferred 319/355 items from pretrained weights
+Freezing layer 'model.22.dfl.conv.weight'
+[34m[1mtrain: [0mFast image access ✅ (ping: 0.4±0.0 ms, read: 754.5±299.5 MB/s, size: 3203.7 KB)
+[K[34m[1mtrain: [0mScanning /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/labels/train.cache... 2291 images, 17 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 2291/2291 89.0Mit/s 0.0s[K[34m[1mtrain: [0mScanning /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/labels/train.cache... 2291 images, 17 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 2291/2291 16.2Mit/s 0.0s
+[34m[1malbumentations: [0mBlur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, method='weighted_average', num_output_channels=3), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+[34m[1mval: [0mFast image access ✅ (ping: 0.4±0.1 ms, read: 971.8±255.8 MB/s, size: 3619.1 KB)
+[K[34m[1mval: [0mScanning /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/labels/val.cache... 573 images, 2 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 573/573 7.2Mit/s 0.0s[K[34m[1mval: [0mScanning /data_HPC02/anna_ia/yolo_output/20251023_095319/yolo_dataset/labels/val.cache... 573 images, 2 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 573/573 1.8Mit/s 0.0s
+[34m[1moptimizer:[0m SGD(lr=0.01, momentum=0.937) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.0005), 63 bias(decay=0.0)
+Image sizes 256 train, 256 val
+Using 0 dataloader workers
+Logging results to [1m/data_HPC02/anna_ia/yolo_output/20251024_091037/training/train[0m
+Starting training for 1 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 3707.0 ON pyky-w001 CANCELLED AT 2025-10-24T09:18:35 ***

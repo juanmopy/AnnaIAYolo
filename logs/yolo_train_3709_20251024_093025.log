@@ -1,0 +1,6 @@
+================================================================================
+[2025-10-24 09:32:13] [INFO] 🔬 SCRIPT DE DIAGNÓSTICO YOLOV8
+================================================================================
+[2025-10-24 09:32:13] [INFO] 📋 Verificando archivos...
+[2025-10-24 09:32:13] [ERROR] ❌ ERROR: No se encuentra yolo_config.yaml
+srun: error: pyky-w001: task 0: Exited with exit code 1
